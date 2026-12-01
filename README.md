@@ -50,6 +50,13 @@ python manage.py test_seed
 
 The `SIMC_Urzedowy_*.csv` file is needed only when using the city import command.
 
+### Public email verification cleanup
+
+Run `python manage.py cleanup_public_email_verifications` periodically (at least
+once per hour) using the operating system or hosting platform scheduler. The
+command removes records older than one hour, retaining the recent records used
+by the email and IP request limits.
+
 ## Frontend setup
 
 Open another terminal from the repository root:

@@ -14,6 +14,7 @@ export const PrivateLayout: React.FC = () => {
           <nav className="p-4 space-y-2">
             <Link className="block px-4 py-2 rounded hover:bg-slate-700 transition" to="/work/dashboard" >Dashboard</Link>
             <Link className="block px-4 py-2 rounded hover:bg-slate-700 transition" to="/work/inventory">Magazyn</Link>
+            <Link className="block px-4 py-2 rounded hover:bg-slate-700 transition" to="/work/clients">Klienci</Link>
             <Link className="block px-4 py-2 rounded hover:bg-slate-700 transition" to="/work/service">Serwis</Link>
 
             {user.role === 'OWNER' && (<Link to="/work/admin/company" className="block px-4 py-2 rounded hover:bg-slate-700 transition">Zarządzaj firmą</Link>)}

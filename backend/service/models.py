@@ -82,6 +82,11 @@ class Ticket(models.Model):
             status_changed = True 
             assignment_changed = self.assigned_worker_id is not None
 
+        if status_changed and self.status in [self.Status.CLOSED, self.Status.REJECTED]:
+            self.device_passcode = ''
+            if kwargs.get('update_fields') is not None:
+                kwargs['update_fields'] = set(kwargs['update_fields']) | {'device_passcode'}
+
         super().save(*args, **kwargs)
 
         if status_changed:

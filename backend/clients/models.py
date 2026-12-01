@@ -4,8 +4,7 @@ from phonenumber_field.modelfields import PhoneNumberField
 class Client(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
-    phone_number = PhoneNumberField(unique=True,null=True,blank=True)
-    # Aktualna implementacja pozwalająca na sprawdzanie stanu zgłoszeń wymaga istnienie adresu email, wprwowadzenie sprawdania po sms pozwala na zmianę na opcjonalny
+    phone_number = PhoneNumberField(null=True, blank=True)
     email = models.EmailField(null=True, blank=True)
     location = models.ForeignKey(
         'accounts.Location',
@@ -18,6 +17,14 @@ class Client(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     is_anonymized = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['location', 'phone_number'],
+                name='unique_client_location_phone',
+            ),
+        ]
 
     def anonymize(self):
         self.first_name = "Klient"

@@ -33,13 +33,13 @@ const tiles: ManagementTile[] = [
     path: "/work/admin/branch/services",
     color: "bg-cyan-50 text-cyan-600",
   },
-  {
-    id: "clients",
-    title: "Klienci oddziału",
-    description: "Zarządzaj klientami swojego oddziału",
-    path: "/work/admin/branch/clients",
-    color: "bg-indigo-50 text-indigo-600",
-  },
+  // {
+  //   id: "clients",
+  //   title: "Klienci oddziału",
+  //   description: "Zarządzaj klientami swojego oddziału",
+  //   path: "/work/admin/branch/clients",
+  //   color: "bg-indigo-50 text-indigo-600",
+  // },
 ];
 
 export const BranchPanel = () => {
@@ -50,7 +50,7 @@ export const BranchPanel = () => {
     <div className="space-y-4">
       <header className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
         <h1 className="text-3xl font-bold text-slate-800">
-          Oddział {locationName}
+           {locationName}
         </h1>
         <p className="mt-1 text-sm text-slate-500">
           Panel zarządzania aktywnym oddziałem

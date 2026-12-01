@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
+    baseURL: import.meta.env.VITE_API_URL,
     withCredentials: true,
     headers:{
         'Content-Type': 'application/json',
@@ -10,19 +10,29 @@ const api = axios.create({
 });
 
 let accessToken: string | null = null;
+let refreshPromise: Promise<string> | null = null;
 
 export const setAccessToken = (token: string | null) => {
     accessToken = token;
 };
 
-export const refreshAccessToken = async () => {
-    const response = await axios.post<{ access: string }>(
-        `${api.defaults.baseURL}/auth/token/refresh/`,
-        {},
-        { withCredentials: true },
-    );
-    setAccessToken(response.data.access);
-    return response.data.access;
+export const refreshAccessToken = (): Promise<string> => {
+    if (!refreshPromise) {
+        refreshPromise = axios.post<{ access: string }>(
+            `${api.defaults.baseURL}/auth/token/refresh/`,
+            {},
+            { withCredentials: true },
+        )
+            .then(({ data }) => {
+                setAccessToken(data.access);
+                return data.access;
+            })
+            .finally(() => {
+                refreshPromise = null;
+            });
+    }
+
+    return refreshPromise;
 };
 
 api.interceptors.request.use(

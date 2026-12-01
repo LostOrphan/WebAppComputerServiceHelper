@@ -38,14 +38,14 @@ const tiles: ManagementTile[] = [
     path: "/work/admin/company/services",
     color: "bg-cyan-50 text-cyan-600",
   },
-  {
-    id: "clients",
-    title: "Klienci",
-    description: "Zarządzaj danymi klientów",
-    icon: "",
-    path: "/work/admin/company/clients",
-    color: "bg-indigo-50 text-indigo-600",
-  },
+  // {
+  //   id: "clients",
+  //   title: "Klienci",
+  //   description: "Zarządzaj danymi klientów",
+  //   icon: "",
+  //   path: "/work/admin/company/clients",
+  //   color: "bg-indigo-50 text-indigo-600",
+  // },
 ];
 
 export const OwnerPanel: React.FC = () => {

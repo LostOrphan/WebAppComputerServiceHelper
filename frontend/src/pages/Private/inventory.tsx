@@ -152,8 +152,8 @@ export const Inventory: React.FC = () => {
                   <th className="px-6 py-4 font-semibold">Produkt</th>
                   <th className="px-6 py-4 font-semibold">Kategoria</th>
                   <th className="px-6 py-4 font-semibold">Ilość</th>
-                  <th className="px-6 py-4 font-semibold">Cena netto</th>
-                  <th className="px-6 py-4 font-semibold">Cena brutto</th>
+                  <th className="px-6 py-4 font-semibold">Cena zakupu (Netto)</th>
+                  <th className="px-6 py-4 font-semibold">Cena sprzedaży (Brutto)</th>
                   <th className="px-6 py-4 font-semibold">Specyfikacja</th>
                   <th className="px-6 py-4 font-semibold text-center">Status</th>
                 </tr>

@@ -98,7 +98,7 @@ class CustomUserManager(UserManager):
 
 class CustomUser(AbstractUser):
     class Role(models.TextChoices):
-        OWNER = 'OWNER', 'Zarząd firmy'
+        OWNER = 'OWNER', 'Administrator'
         MANAGER = 'MANAGER', 'Kierownik oddzialu'
         TECHNICIAN = 'TECHNICIAN', 'Serwisant'
     role = models.CharField(max_length=20, choices=Role.choices, default=Role.TECHNICIAN)

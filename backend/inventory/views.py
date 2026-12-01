@@ -1,5 +1,6 @@
 from rest_framework import viewsets, permissions, filters, status
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.response import Response
 from django.db.models import Q
 
@@ -73,6 +74,23 @@ class StockView(viewsets.ModelViewSet):
         if self.action in ['list', 'retrieve']:
             return StockReadSerializer
         return StockWriteSerializer
+
+    def _ensure_location_access(self, location):
+        user = self.request.user
+        if user.role != 'OWNER' and location != user.location:
+            raise PermissionDenied('Możesz zarządzać stanem tylko w swoim oddziale.')
+
+    def perform_create(self, serializer):
+        self._ensure_location_access(serializer.validated_data['location'])
+        serializer.save()
+
+    def perform_update(self, serializer):
+        location = serializer.validated_data.get(
+            'location',
+            serializer.instance.location,
+        )
+        self._ensure_location_access(location)
+        serializer.save()
 
     @action(detail=False, methods=['get'], url_path='low-stock')
     def low_stock(self, request):

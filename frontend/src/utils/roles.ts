@@ -1,7 +1,7 @@
 import type { User } from '../types/auth';
 
 export const roleLabels: Record<User['role'], string> = {
-  OWNER: 'Zarząd firmy',
+  OWNER: 'Administrator',
   MANAGER: 'Kierownik oddziału',
   TECHNICIAN: 'Serwisant',
 };

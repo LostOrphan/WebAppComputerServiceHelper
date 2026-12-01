@@ -173,7 +173,7 @@ export const EmployeeModal: React.FC<EmployeeModalProps> = ({
               >
                 <option value="TECHNICIAN">Serwisant</option>
                 <option value="MANAGER">Kierownik oddziału</option>
-                <option value="OWNER">Zarząd firmy</option>
+                <option value="OWNER">Administrator</option>
               </select>
             </div>
 

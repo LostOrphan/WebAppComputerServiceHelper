@@ -39,6 +39,7 @@ export const AppRouter: React.FC = () => {
         <Route element={<PrivateLayout />}>
           <Route path="/work/dashboard" element={<Dashboard />} />
           <Route path="/work/inventory" element={<Inventory />} />
+          <Route path="/work/clients" element={<Clients />} />
           <Route path="/work/service" element={<Service />} />
           <Route path="/work/service/:ticketId" element={<TicketDetails />} />
           <Route element={<PrivateRoute requiredRoles={["OWNER"]} />}>

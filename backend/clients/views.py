@@ -8,19 +8,24 @@ from .models import Client
 from .serializers import ClientSerializer, ClientMinimalSerializer
 
 class ClientView(viewsets.ModelViewSet):
-    queryset = Client.objects.all().order_by('-created_at')
+    queryset = Client.objects.all().order_by(
+        'is_anonymized',
+        'last_name',
+        'first_name',
+    )
 
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['first_name','last_name','phone_number','email']
     ordering_fields = ['created_at','last_name']
+    ordering = ['is_anonymized', 'last_name', 'first_name']
 
     def get_permissions(self):
-        if self.action in ['list', 'retrieve', 'create']:
-            return [HasActiveLocation()]
-        return [IsOwnerOrManager(), HasActiveLocation()]
+        if self.action in ['destroy', 'anonymize']:
+            return [IsOwnerOrManager(), HasActiveLocation()]
+        return [HasActiveLocation()]
 
     def get_queryset(self):
-        queryset = Client.objects.all().order_by('-created_at')
+        queryset = Client.objects.all().order_by(*self.ordering)
         if self.request.user.role == 'OWNER':
             return queryset
         if not self.request.user.location:

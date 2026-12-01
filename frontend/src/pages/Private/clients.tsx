@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { anonymizeClient, createClient, getManagedClients, updateClient } from '../../api/service';
+import { useAuth } from '../../context/AuthContext';
 import type { ManagedClient } from '../../types/service';
 
 type ClientForm = {
@@ -17,6 +18,9 @@ const emptyForm: ClientForm = {
 };
 
 export const Clients: React.FC<{ branchOnly?: boolean }> = ({ branchOnly = false }) => {
+  const { user } = useAuth();
+  const canDeleteClients = user?.role === 'OWNER' || user?.role === 'MANAGER';
+  const showBranchTitle = branchOnly || user?.role !== 'OWNER';
   const [clients, setClients] = useState<ManagedClient[]>([]);
   const [search, setSearch] = useState('');
   const [form, setForm] = useState<ClientForm>(emptyForm);
@@ -133,7 +137,7 @@ export const Clients: React.FC<{ branchOnly?: boolean }> = ({ branchOnly = false
     <div className="mx-auto max-w-7xl space-y-6 p-6">
       <header className="flex flex-col gap-4 rounded-xl border bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800">{branchOnly ? 'Klienci oddziału' : 'Klienci firmy'}</h1>
+          <h1 className="text-2xl font-bold text-slate-800">{showBranchTitle ? 'Klienci oddziału' : 'Klienci firmy'}</h1>
           <p className="mt-1 text-sm text-slate-500">Dane kontaktowe i historia aktywnych zgłoszeń.</p>
         </div>
         <button onClick={openCreate} className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
@@ -186,7 +190,9 @@ export const Clients: React.FC<{ branchOnly?: boolean }> = ({ branchOnly = false
                       {!client.is_anonymized && (
                         <>
                           <button onClick={() => openEdit(client)} className="mr-3 text-blue-600 hover:text-blue-800">Edytuj</button>
-                          <button onClick={() => remove(client)} className="text-red-600 hover:text-red-800">Usuń</button>
+                          {canDeleteClients && (
+                            <button onClick={() => remove(client)} className="text-red-600 hover:text-red-800">Usuń</button>
+                          )}
                         </>
                       )}
                     </td>
